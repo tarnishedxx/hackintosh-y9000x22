@@ -29,12 +29,12 @@
 | CPU 多核矩阵计算 | `Accelerate cblas_sgemm` (2048×2048 ×8) | **402.4 GFLOPS** | 16 线程调度正常 |
 | CPU 单线程吞吐 | `CommonCrypto SHA-256` (1T / 512 MiB) | **358.2 MB/s** | — |
 | CPU 全核并发吞吐 | `CommonCrypto SHA-256` (16T / 2048 MiB) | **3278.1 MB/s** | 多核加速比约 **9.15×** |
-| Intel Iris Xe 核显 | Metal FP32 FMA / `MPS SGEMM` | **0.97 TFLOPS** / **0.74 TFLOPS** | 显存拷贝带宽 **14.0 GB/s** |
-| RTX 3060 独显 | Metal FP32 FMA（`NVMTL`） | **4.43 TFLOPS** | 显存拷贝带宽 **107.0 GB/s** |
+| Intel Iris Xe 核显 | Metal FP32 FMA / `MPS SGEMM` | **0.97 TFLOPS** / **0.77 TFLOPS** | 显存拷贝带宽 **14.0 GB/s** |
+| RTX 3060 独显 | Metal FP32 FMA / `MPS SGEMM`（`NVMTL`） | **4.43 TFLOPS** / **1.97 TFLOPS** | 显存拷贝带宽 **107.0 GB/s** |
 | 视频硬件解码 | `VideoToolbox` (`VTIsHardwareDecodeSupported`) | **H.264 / HEVC / VP9 / AV1 全支持** | — |
 | 内置 NVMe 读写 | 512 MiB 顺序写 / `F_NOCACHE` 无缓存读 | **~878 MB/s 写 · 2403 MB/s 读** | PCIe x4 通道正常 |
 
-> 注：以上为短时突发负载（`swiftc -O` 编译原生二进制测试）数据；独显 `NVMTLDriver` 在常规 Metal 计算与图形渲染下工作正常，但直接跑 Apple `MPSMatrixMultiplication` 内置库时可能触发 `nvmtl_air_to_text` 兼容问题。
+> 注：以上为 `swiftc -O` 编译原生二进制测试的突发负载实测数据；`MPSMatrixMultiplication` 等 Apple `MPS` 库在常规独立进程下工作正常（仅在直接通过带自带 LLVM 的 `swift` JIT 解释器进程内联调用时可能与 `NVMTLDriver` 的 `libLLVM.dylib` 发生符号冲突）。
 
 ---
 
