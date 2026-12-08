@@ -1,0 +1,4 @@
+.DS_Store
+._*
+*.tar.gz
+!SystemOverlay.tar.gz.sha256
